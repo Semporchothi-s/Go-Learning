@@ -1,36 +1,19 @@
-// Singleton
+// Generic function.
 package main
 
 import (
 	"fmt" 
-	"sync"
 )
 
-type Config struct{
-	Host string 
-	Port int
+func Sum[T int | float64] (a,b T) T{
+	return a + b
 }
 
-var(
-	cfg *Config
-	once sync.Once
-)
-
-func GetConfig() *Config {
-	once.Do(func() {
-
-		cfg = &Config{
-			Host: "localhost",
-			Port: 8000,
-		}
-	})
-
-return cfg
-}
 
 func main(){
-	c1 := GetConfig()
-	c2 := GetConfig()
-	fmt.Printf("%p %v\n%p %v\n", c1, c1, c2, c2)
-		
+	intTotal := Sum(5, 5)
+	floatTotal := Sum(5, 10.5)
+
+	fmt.Printf("Int output: %v\n", intTotal)
+	fmt.Printf("Float output: %v\n", floatTotal)
 }
