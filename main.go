@@ -1,39 +1,36 @@
+// Singleton
 package main
 
-import "fmt"
+import (
+	"fmt" 
+	"sync"
+)
 
-type Shape interface {
-	Area() float64
+type Config struct{
+	Host string 
+	Port int
 }
 
-type Rectangle struct{
-	height, width float64
-}
+var(
+	cfg *Config
+	once sync.Once
+)
 
-type Circle struct{
-	radius float64
-}
+func GetConfig() *Config {
+	once.Do(func() {
 
-func (r Rectangle) Area() float64{
-	return r.height * r.width
-}
+		cfg = &Config{
+			Host: "localhost",
+			Port: 8000,
+		}
+	})
 
-func (c Circle) Area() float64{
-	return c.radius * 2
-}
-
-func Calculate(s Shape) float64{
-	return s.Area()
+return cfg
 }
 
 func main(){
-
-		rectangle := Rectangle{height: 10, width: 20}
-		circle := Circle{radius: 10}
-
-		r1 := Calculate(rectangle)
-		r2 := Calculate(circle)
-
-		fmt.Println(r1)
-		fmt.Println(r2)
+	c1 := GetConfig()
+	c2 := GetConfig()
+	fmt.Printf("%p %v\n%p %v\n", c1, c1, c2, c2)
+		
 }
