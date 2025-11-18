@@ -1,19 +1,28 @@
-// Generic function.
+// Pointer with Type and Struct
 package main
 
 import (
 	"fmt" 
 )
 
-func Sum[T int | float64] (a,b T) T{
-	return a + b
+type User struct{
+	Name string
 }
 
-
 func main(){
-	intTotal := Sum(5, 5)
-	floatTotal := Sum(5, 10.5)
+	
+	a := 10
+	p := &a // address of a
 
-	fmt.Printf("Int output: %v\n", intTotal)
-	fmt.Printf("Float output: %v\n", floatTotal)
+	fmt.Printf("Value of a is %v and its address is %v\n", *p, p)
+
+	*p = 20
+	fmt.Printf("Value of a after modify is %v\n", *p)
+
+
+	s := &User{Name: "sem"}
+	fmt.Printf("Name is %v\n", s.Name)
+
+	s.Name = "jo"
+	fmt.Printf("Name after modify is %v\n", s.Name)
 }
